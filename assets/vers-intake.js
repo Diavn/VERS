@@ -29,6 +29,7 @@ function update(){
  document.getElementById('dock-total').textContent=amount(rows);
  dock.hidden=!rows.length;
  form.querySelectorAll('option[data-vi]').forEach(o=>o.textContent=o.dataset[lang()]);
+ const fallback=new URL('https://diavn.github.io/truongchuyen/lienhe/');fallback.searchParams.set('service','OTHER');fallback.searchParams.set('topic','VERS-SERVICE');fallback.searchParams.set('lang',lang());fallback.searchParams.set('vers_codes',rows.length?rows.map(c=>c.dataset.code).join(', '):'UNDECIDED');fallback.hash='inquiry';document.getElementById('crm-fallback').href=fallback.href;
  form.elements.page_language.value=lang();
  form.elements._next.value='https://diavn.github.io/truongchuyen/lienhe/thanks.html?lang='+lang();
 }

@@ -24,6 +24,10 @@ with sync_playwright() as p:
   pg.locator('[data-code=A01]').check()
   pg.locator('[data-code=B01]').check()
   assert pg.locator('#codes').input_value()=='A01, B01'
+  fallback=urllib.parse.urlparse(pg.locator('#crm-fallback').get_attribute('href'))
+  assert fallback.netloc=='diavn.github.io' and fallback.path=='/truongchuyen/lienhe/'
+  assert urllib.parse.parse_qs(fallback.query)['vers_codes']==['A01, B01']
+  assert urllib.parse.parse_qs(fallback.query)['topic']==['VERS-SERVICE']
   assert '3,5 Ngọc' in pg.locator('#form-total').inner_text()
   assert pg.locator('#selection-dock').is_visible()
   assert pg.locator('#selected-services li').count()==2
